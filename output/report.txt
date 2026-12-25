@@ -4,8 +4,8 @@ FAIL https://github.com/theakres/VPN/raw/main/all: HTTP Error 404: Not Found
 OK       0  https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
 FAIL https://bit.ly/SubscribeMirror#PieProject: HTTP Error 404: Not Found
 OK      56  https://sub-steklo-pluse.apruxdomain.shop/configs/okeania_auto.txt
-OK      76  https://tgmansion.site/sub/4a37e8e90b4f8331/all
-OK      21  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
+OK      70  https://tgmansion.site/sub/4a37e8e90b4f8331/all
+OK      26  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
 OK      28  https://tgmansion.site/sub/4a37e8e90b4f8331
 FAIL https://pozor.bond/sub/aeryxvpn: HTTP Error 404: Not Found
 OK     184  https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56
@@ -13,9 +13,9 @@ OK      12  https://gidroksi.fun/free
 OK       0  https://sub.safecdn.eu.cc/sub
 FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: HTTP Error 404: Not Found
 OK      15  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
-OK     287  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-обновлено: 2026-12-25 20:32 UTC
-уникальных серверов скачано: 729
-серверов в подписке: 29
-записей в подписке: 29
-по TCP отвечают: 485, не отвечают: 37; убрано не ответивших: 37; hysteria/UDP не проверяются
+OK     305  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
+обновлено: 2026-12-25 20:42 UTC
+уникальных серверов скачано: 746
+серверов в каждой записи: 100
+записей в подписке: 30
+по TCP отвечают: 503, не отвечают: 37; убрано не ответивших: 37; hysteria/UDP не проверяются
