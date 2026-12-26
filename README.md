@@ -1,0 +1,34 @@
+# halyava_vpn
+
+Раз в 30 минут собирает серверы из `config.json -> sources`, отсеивает копии и пишет
+`output/halyava_vpn.json`: записи Happ.
+
+Подписка состоит из 30 записей:
+- `⚡ ⭐ Автовыбор - Стабильный`: автовыбор по самым быстрым серверам (по ним же сделаны записи ниже)
+- 19 самых быстрых обычных серверов, по одному в записи: `🇩🇪 ⭐ Германия - Стабильный`, `🇬🇧 🔥 Великобритания - 2 способ` и т.д. Страна определяется по IP сервера (ip-api.com), подпись — по типу (REALITY/TLS, gRPC, XHTTP, WS)
+- 10 самых быстрых LTE-серверов: `📶 ⭐ LTE 1 - Стабильный`, внизу списка
+
+Ссылка для Happ: `https://raw.githubusercontent.com/<user>/<repo>/main/output/halyava_vpn.json`
+Название можно задать через `#halyava_vpn` в конце ссылки. Проверьте, что оно подхватывается.
+
+Настройки в `config.json`: `sources`, `lte_count`, `regular_count`, `auto_name`, `regular_name`, `lte_name`, `labels`. В `output/report.txt` видно, сколько серверов скачано и сколько не хватило.
+
+## Проверка пинга через прокси
+В workflow скачивается Xray. `pinger.py` поднимает его пачками, для каждого сервера открывает свой локальный
+SOCKS-порт и делает GET на `proxy_ping.url` (по умолчанию gstatic generate_204). Живые серверы идут по времени ответа,
+мёртвые отбрасываются. Если Xray не найден, остаётся быстрая TCP-проверка порта.
+Настройки в `config.json -> proxy_ping`: `enabled`, `xray`, `url`, `timeout`, `batch`, `workers`, `budget_sec`.
+Важно: проверка идёт с серверов GitHub, а не с вашего телефона. Она надёжно отсеивает нерабочие серверы,
+но реальный выбор лучшего по вашему пингу делает автовыбор в Happ.
+
+## Работа с GitHub
+```
+git init
+git add .
+git commit -m "init"
+git branch -M main
+git remote add origin https://github.com/<user>/<repo>.git
+git push -u origin main
+```
+Запуск вручную: вкладка Actions → halyava_vpn → Run workflow.
+Перед своими правками делайте `git pull`, бот коммитит в `output/`.
