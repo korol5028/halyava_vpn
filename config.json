@@ -24,6 +24,7 @@
     "white\\s?-?list",
     "бел(ые|ый)\\s+спис",
     "\\bбс\\b",
+    "улиц",
     "моб(ильн)?"
   ],
   "direct_domains": [
@@ -148,7 +149,7 @@
     "budget_sec": 900
   },
   "regular_count": 19,
-  "regular_name": "{flag} {emoji} {country}{num} - {label}",
+  "regular_name": "{flag} {emoji} {country} - {label}",
   "labels": {
     "tcp-reality": [
       "⭐",
@@ -174,5 +175,16 @@
       "🚀",
       "UDP"
     ]
-  }
+  },
+  "exclude_schemes": [
+    "hysteria2",
+    "hy2",
+    "hysteria",
+    "tuic"
+  ],
+  "exclude_protocols": [
+    "hysteria"
+  ],
+  "profile_title": "halyava_vpn",
+  "profile_update_interval": 1
 }

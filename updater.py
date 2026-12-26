@@ -381,6 +381,8 @@ def main() -> None:
             print(report[-1])
             continue
         for link in links:
+            if link.split("://", 1)[0].lower() in CFG.get("exclude_schemes", []):
+                continue  # например Hysteria: не берём
             k = dedupe_key(link)
             if k in seen:
                 continue
@@ -389,7 +391,7 @@ def main() -> None:
                 ob = to_xray(link, "srv")
             except Exception:
                 ob = None
-            if ob:
+            if ob and ob.get("protocol") not in CFG.get("exclude_protocols", []):
                 nm = get_name(link)
                 pairs.append((nm, ob, si, is_lte(nm) or ru_sni(ob)))
 
@@ -399,13 +401,26 @@ def main() -> None:
 
     pp = CFG.get("proxy_ping", {})
     xray = shutil.which(pp.get("xray", "xray")) if pp.get("enabled") else None
+    # LTE / белые списки проверяем отдельно и мёртвыми не считаем: с серверов GitHub их работу не проверить,
+    # поэтому они остаются в подписке, просто после ответивших.
+    lte_pairs = [p for p in pairs if p[3]]
+    rest_pairs = [p for p in pairs if not p[3]]
     if xray:  # реальный GET через каждый сервер (нужен Xray)
         from pinger import rank_by_ping
-        pairs, alive_stats = rank_by_ping(
-            pairs, xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8),
-            pp.get("batch", 40), pp.get("workers", 20), pp.get("budget_sec", 900), CFG.get("drop_dead", True))
+        args = (xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8),
+                pp.get("batch", 40), pp.get("workers", 20), pp.get("budget_sec", 900))
+        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, CFG.get("drop_dead", True))
+        lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, False)
     else:  # запасной вариант: только TCP-проверка порта
-        pairs, alive_stats = sort_alive(pairs)
+        rest_pairs, st_rest = sort_alive(rest_pairs)
+        keep = CFG.get("drop_dead", True)
+        CFG["drop_dead"] = False
+        try:
+            lte_pairs, st_lte = sort_alive(lte_pairs)
+        finally:
+            CFG["drop_dead"] = keep
+    pairs = rest_pairs + lte_pairs
+    alive_stats = f"обычные: {st_rest}\nLTE (найдено в источниках: {len(lte_pairs)}): {st_lte}"
     # pairs уже отсортированы по пингу: берём самые быстрые, LTE отдельно
     lte = [p for p in pairs if p[3]][: CFG["lte_count"]]
     regular = [p for p in pairs if not p[3]][: CFG["regular_count"]]
@@ -425,12 +440,10 @@ def main() -> None:
     configs = [_auto_config(CFG["auto_name"], [(n, o) for n, o, _, _ in chosen])]
     counts = {}
     for i, (n, o, _, _) in enumerate(regular, 1):
-        flag, country = geo.get(id(o)) or ("🌐", f"Сервер {i}")
+        flag, country = geo.get(id(o)) or ("🌐", "Сервер")
         emoji, label = label_of(o)
-        counts[(country, label)] = counts.get((country, label), 0) + 1
-        num = f" {counts[(country, label)]}" if counts[(country, label)] > 1 else ""
         configs.append(_auto_config(
-            CFG["regular_name"].format(flag=flag, emoji=emoji, country=country, num=num, label=label), [(n, o)]))
+            CFG["regular_name"].format(flag=flag, emoji=emoji, country=country, label=label), [(n, o)]))
     for i, (n, o, _, _) in enumerate(lte, 1):
         emoji, label = label_of(o)
         configs.append(_auto_config(CFG["lte_name"].format(n=i, emoji=emoji, label=label), [(n, o)]))
@@ -444,8 +457,13 @@ def main() -> None:
         f"записей в подписке: {len(configs)}",
         alive_stats,
     ] + [f"не хватило: {x}" for x in shortage]), encoding="utf-8")
-    (OUT / "halyava_vpn.json").write_text(
-        json.dumps(configs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    body = json.dumps(configs, ensure_ascii=False, separators=(",", ":"))
+    (OUT / "halyava_vpn.json").write_text(body, encoding="utf-8")
+    # Вариант с названием: Happ читает строки "#profile-title: ..." в начале тела подписки
+    title = CFG.get("profile_title", "halyava_vpn")[:25]
+    interval = CFG.get("profile_update_interval", 1)
+    (OUT / "halyava_vpn_named.json").write_text(
+        f"#profile-title: {title}\n#profile-update-interval: {interval}\n{body}", encoding="utf-8")
     print(f"Записей: {len(configs)}, в автовыборе: {len(chosen)}, LTE: {len(lte)}, обычных: {len(regular)}")
 
 

@@ -13,6 +13,12 @@
 
 Настройки в `config.json`: `sources`, `lte_count`, `regular_count`, `auto_name`, `regular_name`, `lte_name`, `labels`. В `output/report.txt` видно, сколько серверов скачано и сколько не хватило.
 
+## Название подписки в Happ
+Рядом лежат два одинаковых файла: `output/halyava_vpn.json` (чистый JSON) и `output/halyava_vpn_named.json`
+(в начале строки `#profile-title: halyava_vpn` и `#profile-update-interval: 1`, по документации Happ их читают из тела подписки).
+Сначала добавьте ссылку на `_named`: если подписка называется halyava_vpn и серверы видны, всё работает.
+Если Happ не принял файл, используйте обычный `halyava_vpn.json`.
+
 ## Проверка пинга через прокси
 В workflow скачивается Xray. `pinger.py` поднимает его пачками, для каждого сервера открывает свой локальный
 SOCKS-порт и делает GET на `proxy_ping.url` (по умолчанию gstatic generate_204). Живые серверы идут по времени ответа,
