@@ -4,19 +4,20 @@ FAIL https://github.com/theakres/VPN/raw/main/all: HTTP Error 404: Not Found
 OK       0  https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
 FAIL https://bit.ly/SubscribeMirror#PieProject: HTTP Error 404: Not Found
 OK      56  https://sub-steklo-pluse.apruxdomain.shop/configs/okeania_auto.txt
-OK      60  https://tgmansion.site/sub/4a37e8e90b4f8331/all
-OK      27  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
+OK      66  https://tgmansion.site/sub/4a37e8e90b4f8331/all
+OK      23  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
 OK      28  https://tgmansion.site/sub/4a37e8e90b4f8331
 FAIL https://pozor.bond/sub/aeryxvpn: HTTP Error 404: Not Found
 OK      26  https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56
 OK      16  https://gidroksi.fun/free
 OK       0  https://sub.safecdn.eu.cc/sub
 FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: HTTP Error 404: Not Found
-OK      18  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
-OK    1986  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-обновлено: 2026-12-26 15:36 UTC
-уникальных серверов скачано: 2205
-серверов в автовыборе: 19
-записей в подписке: 20
-проверка через прокси: живых 35, мёртвых 770, не успели проверить 0, лучший ответ 34 мс
-не хватило: LTE: нашлось 0 из 10
+OK      16  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
+OK    1942  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
+обновлено: 2026-12-26 15:51 UTC
+уникальных серверов скачано: 2111
+серверов в автовыборе: 10
+записей в подписке: 11
+обычные: проверка через прокси: живых 0, мёртвых 623, не успели проверить 0
+LTE (найдено в источниках: 102): проверка через прокси: живых 0, мёртвых 102, не успели проверить 0
+не хватило: обычных: нашлось 0 из 19
