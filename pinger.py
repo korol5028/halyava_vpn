@@ -67,6 +67,10 @@ def _test_batch(outbounds: list, xray: str, url: str, timeout: int, workers: int
                 return [None]
             mid = len(outbounds) // 2
             proc.terminate()
+            try:
+                proc.wait(timeout=5)  # порты должны освободиться до повторного запуска
+            except Exception:
+                proc.kill()
             return (_test_batch(outbounds[:mid], xray, url, timeout, workers)
                     + _test_batch(outbounds[mid:], xray, url, timeout, workers))
         with ThreadPoolExecutor(workers) as ex:
@@ -80,9 +84,9 @@ def _test_batch(outbounds: list, xray: str, url: str, timeout: int, workers: int
         os.unlink(f.name)
 
 
-def rank_by_ping(pairs: list, xray: str, url: str, timeout: int = 8, batch: int = 40,
-                 workers: int = 20, budget: int = 900, drop_dead: bool = True):
-    """pairs: [(имя, outbound, источник, lte)]. Возвращает (отсортированные пары, строка статистики)."""
+def measure(pairs: list, xray: str, url: str, timeout: int = 8, batch: int = 40,
+            workers: int = 20, budget: int = 900) -> dict:
+    """{id(пара): мс или None}. Пары, до которых не дошли из-за бюджета времени, в результат не попадают."""
     start = time.time()
     ms = {}
     for s in range(0, len(pairs), batch):
@@ -91,6 +95,13 @@ def rank_by_ping(pairs: list, xray: str, url: str, timeout: int = 8, batch: int 
         chunk = pairs[s:s + batch]
         for p, v in zip(chunk, _test_batch([p[1] for p in chunk], xray, url, timeout, workers)):
             ms[id(p)] = v
+    return ms
+
+
+def rank_by_ping(pairs: list, xray: str, url: str, timeout: int = 8, batch: int = 40,
+                 workers: int = 20, budget: int = 900, drop_dead: bool = True):
+    """pairs: [(имя, outbound, источник, lte)]. Возвращает (отсортированные пары, строка статистики)."""
+    ms = measure(pairs, xray, url, timeout, batch, workers, budget)
     alive = sorted((p for p in pairs if ms.get(id(p)) is not None), key=lambda p: ms[id(p)])
     dead = [p for p in pairs if id(p) in ms and ms[id(p)] is None]
     untested = [p for p in pairs if id(p) not in ms]

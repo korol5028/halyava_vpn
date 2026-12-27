@@ -146,7 +146,8 @@
     "timeout": 8,
     "batch": 40,
     "workers": 20,
-    "budget_sec": 900
+    "budget_sec": 900,
+    "drop_dead": false
   },
   "regular_count": 19,
   "regular_name": "{flag} {emoji} {country} - {label}",
@@ -186,5 +187,9 @@
     "hysteria"
   ],
   "profile_title": "halyava_vpn",
-  "profile_update_interval": 1
+  "profile_update_interval": 1,
+  "ping_file": {
+    "enabled": true,
+    "max_age_hours": 72
+  }
 }

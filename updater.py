@@ -1,5 +1,6 @@
 """halyava_vpn: автовыбор по самым быстрым серверам + по одной записи на каждый из них, LTE внизу."""
 import base64
+import hashlib
 import json
 import os
 import re
@@ -367,8 +368,10 @@ def geolocate(obs: list) -> dict:
     return {k: info[ips[h]] for k, h in hosts.items() if h and ips.get(h) in info}
 
 
-def main() -> None:
-    pairs, seen, report = [], set(), []  # pairs: (имя, outbound, номер источника, LTE)
+def collect():
+    """Скачивает источники. Возвращает (pairs, seen, report, keys): pairs = (имя, outbound, источник, LTE),
+    keys = {id(outbound): короткий ключ сервера} — по нему ping.json сопоставляется с серверами."""
+    pairs, seen, report, keys = [], set(), [], {}
     for si, url in enumerate(CFG["sources"]):
         if not url:
             continue
@@ -393,8 +396,29 @@ def main() -> None:
                 ob = None
             if ob and ob.get("protocol") not in CFG.get("exclude_protocols", []):
                 nm = get_name(link)
+                keys[id(ob)] = hashlib.sha1(k.encode("utf-8", "ignore")).hexdigest()[:16]
                 pairs.append((nm, ob, si, is_lte(nm) or ru_sni(ob)))
+    return pairs, seen, report, keys
 
+
+def load_ping_file():
+    """Замеры пинга с вашей сети (output/ping.json, его делает local_ping.py). None, если файла нет или он старый."""
+    pf = CFG.get("ping_file", {})
+    path = OUT / "ping.json"
+    if not pf.get("enabled", True) or not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(data["updated"])
+        if age.total_seconds() > pf.get("max_age_hours", 72) * 3600:
+            return None
+        return data["ms"]
+    except Exception:
+        return None
+
+
+def main() -> None:
+    pairs, seen, report, keys = collect()
     if not pairs:  # всё упало — не затираем старый файл
         print("Нет серверов, выход без изменений")
         return
@@ -405,11 +429,21 @@ def main() -> None:
     # поэтому они остаются в подписке, просто после ответивших.
     lte_pairs = [p for p in pairs if p[3]]
     rest_pairs = [p for p in pairs if not p[3]]
-    if xray:  # реальный GET через каждый сервер (нужен Xray)
+    file_ms = load_ping_file()
+    if file_ms is not None:  # пинг уже замерен с вашей сети (local_ping.py) — как в Happ
+        def by_file(lst):
+            known = [p for p in lst if file_ms.get(keys[id(p[1])]) is not None]
+            known.sort(key=lambda p: file_ms[keys[id(p[1])]])
+            return known + [p for p in lst if file_ms.get(keys[id(p[1])]) is None], len(known)
+        rest_pairs, n1 = by_file(rest_pairs)
+        lte_pairs, n2 = by_file(lte_pairs)
+        st_rest = f"пинг с вашей сети (output/ping.json): с замером {n1} из {len(rest_pairs)}"
+        st_lte = f"пинг с вашей сети (output/ping.json): с замером {n2} из {len(lte_pairs)}"
+    elif xray:  # реальный GET через каждый сервер с GitHub (нужен Xray)
         from pinger import rank_by_ping
         args = (xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8),
                 pp.get("batch", 40), pp.get("workers", 20), pp.get("budget_sec", 900))
-        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, CFG.get("drop_dead", True))
+        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, pp.get("drop_dead", False))
         lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, False)
     else:  # запасной вариант: только TCP-проверка порта
         rest_pairs, st_rest = sort_alive(rest_pairs)
