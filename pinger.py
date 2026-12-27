@@ -106,7 +106,36 @@ def rank_by_ping(pairs: list, xray: str, url: str, timeout: int = 8, batch: int 
     dead = [p for p in pairs if id(p) in ms and ms[id(p)] is None]
     untested = [p for p in pairs if id(p) not in ms]
     out = alive + untested + ([] if drop_dead else dead)
-    best = f", лучший ответ {int(ms[id(alive[0])])} мс" if alive else ""
+    best = (", самые быстрые: " + ", ".join(f"{int(ms[id(p)])} мс" for p in alive[:3])) if alive else ""
     stats = (f"проверка через прокси: живых {len(alive)}, мёртвых {len(dead)}, "
              f"не успели проверить {len(untested)}{best}")
     return out, stats
+
+
+def selftest(xray: str, url: str, timeout: int = 8):
+    """Контроль самой проверки: GET напрямую (freedom) через тот же Xray и curl.
+    Возвращает мс или None. Если None, то сломан Xray, curl или сеть, а не серверы."""
+    cfg = {"log": {"loglevel": "none"},
+           "inbounds": [{"tag": "in0", "listen": "127.0.0.1", "port": BASE_PORT - 1, "protocol": "socks",
+                         "settings": {"udp": False}}],
+           "outbounds": [{"tag": "direct", "protocol": "freedom"}],
+           "routing": {"rules": [{"type": "field", "inboundTag": ["in0"], "outboundTag": "direct"}]}}
+    f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    json.dump(cfg, f)
+    f.close()
+    try:
+        proc = subprocess.Popen([xray, "run", "-c", f.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        os.unlink(f.name)
+        return None
+    try:
+        if not _wait_port(BASE_PORT - 1, proc):
+            return None
+        return _curl_ms(BASE_PORT - 1, url, timeout)
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+        os.unlink(f.name)

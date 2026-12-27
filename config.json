@@ -147,7 +147,7 @@
     "batch": 40,
     "workers": 20,
     "budget_sec": 900,
-    "drop_dead": false
+    "drop_dead": true
   },
   "regular_count": 19,
   "regular_name": "{flag} {emoji} {country} - {label}",

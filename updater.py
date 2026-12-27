@@ -430,11 +430,23 @@ def main() -> None:
     lte_pairs = [p for p in pairs if p[3]]
     rest_pairs = [p for p in pairs if not p[3]]
     file_ms = load_ping_file()
+    ctl_note = ""
+    if xray and file_ms is None:  # сначала проверяем саму проверку: прямой GET через Xray должен проходить
+        from pinger import selftest
+        ctl = selftest(xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8))
+        if ctl is None:
+            ctl_note = "САМОПРОВЕРКА НЕ ПРОШЛА: прямой GET через Xray не работает (Xray, curl или сеть), пинг через прокси пропущен"
+            xray = None
+        else:
+            ctl_note = f"самопроверка прошла: прямой GET через Xray {int(ctl)} мс"
     if file_ms is not None:  # пинг уже замерен с вашей сети (local_ping.py) — как в Happ
         def by_file(lst):
             known = [p for p in lst if file_ms.get(keys[id(p[1])]) is not None]
             known.sort(key=lambda p: file_ms[keys[id(p[1])]])
-            return known + [p for p in lst if file_ms.get(keys[id(p[1])]) is None], len(known)
+            drop = CFG.get("drop_dead", True)  # замерено и мёртв — не берём; не замерено — оставляем
+            rest = [p for p in lst if keys[id(p[1])] not in file_ms] if drop else \
+                   [p for p in lst if file_ms.get(keys[id(p[1])]) is None]
+            return known + rest, len(known)
         rest_pairs, n1 = by_file(rest_pairs)
         lte_pairs, n2 = by_file(lte_pairs)
         st_rest = f"пинг с вашей сети (output/ping.json): с замером {n1} из {len(rest_pairs)}"
@@ -443,8 +455,9 @@ def main() -> None:
         from pinger import rank_by_ping
         args = (xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8),
                 pp.get("batch", 40), pp.get("workers", 20), pp.get("budget_sec", 900))
-        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, pp.get("drop_dead", False))
-        lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, False)
+        drop = CFG.get("drop_dead", True)
+        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, drop)
+        lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, drop)
     else:  # запасной вариант: только TCP-проверка порта
         rest_pairs, st_rest = sort_alive(rest_pairs)
         keep = CFG.get("drop_dead", True)
@@ -454,7 +467,7 @@ def main() -> None:
         finally:
             CFG["drop_dead"] = keep
     pairs = rest_pairs + lte_pairs
-    alive_stats = f"обычные: {st_rest}\nLTE (найдено в источниках: {len(lte_pairs)}): {st_lte}"
+    alive_stats = (ctl_note + "\n" if ctl_note else "") + f"обычные: {st_rest}\nLTE (найдено в источниках: {len(lte_pairs)}): {st_lte}"
     # pairs уже отсортированы по пингу: берём самые быстрые, LTE отдельно
     lte = [p for p in pairs if p[3]][: CFG["lte_count"]]
     regular = [p for p in pairs if not p[3]][: CFG["regular_count"]]
