@@ -458,6 +458,8 @@ def main() -> None:
         drop = CFG.get("drop_dead", True)
         rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, drop)
         lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, drop)
+    elif not CFG.get("use_ping", False):  # пинг не используем: порядок как в источниках
+        st_rest = st_lte = "пинг не используется"
     else:  # запасной вариант: только TCP-проверка порта
         rest_pairs, st_rest = sort_alive(rest_pairs)
         keep = CFG.get("drop_dead", True)
@@ -472,6 +474,12 @@ def main() -> None:
     lte = [p for p in pairs if p[3]][: CFG["lte_count"]]
     regular = [p for p in pairs if not p[3]][: CFG["regular_count"]]
     chosen = regular + lte
+    if CFG.get("single_auto", True):
+        # одна запись: автовыбор по самым быстрым серверам. Меньше серверов — быстрее Happ проверяет автовыбор.
+        n_max = CFG.get("auto_max", 15)
+        chosen = chosen[:n_max]
+        regular = [p for p in regular if p in chosen]
+        lte = [p for p in lte if p in chosen]
     if not chosen:  # ни один сервер не прошёл проверку — старый файл не трогаем
         print("Живых серверов нет, выход без изменений")
         return
@@ -486,6 +494,8 @@ def main() -> None:
     # 1-я запись: автовыбор по этим быстрым серверам; дальше по одной записи на сервер, LTE внизу
     configs = [_auto_config(CFG["auto_name"], [(n, o) for n, o, _, _ in chosen])]
     counts = {}
+    if CFG.get("single_auto", True):
+        regular, lte = [], []
     for i, (n, o, _, _) in enumerate(regular, 1):
         flag, country = geo.get(id(o)) or ("🌐", "Сервер")
         emoji, label = label_of(o)
@@ -494,6 +504,12 @@ def main() -> None:
     for i, (n, o, _, _) in enumerate(lte, 1):
         emoji, label = label_of(o)
         configs.append(_auto_config(CFG["lte_name"].format(n=i, emoji=emoji, label=label), [(n, o)]))
+    if CFG.get("same_set"):
+        # 30 записей с разными названиями, но внутри все один и тот же набор самых быстрых серверов
+        base_ = chosen[: CFG.get("auto_max", 15)]
+        titles = [CFG["auto_name"]] + CFG["regular_names"] + [
+            CFG["lte_name"].format(n=i) for i in range(1, CFG["lte_count"] + 1)]
+        configs = [_auto_config(t, [(n, o) for n, o, _, _ in base_]) for t in titles]
     base = chosen
 
     OUT.mkdir(exist_ok=True)

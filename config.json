@@ -1,5 +1,6 @@
 {
   "sources": [
+    "https://zero-sub-vpn-f7zn.vercel.app/api/sub?key=bunker2026",
     "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     "https://bit.ly/SubMain",
     "https://github.com/theakres/VPN/raw/main/all",
@@ -137,10 +138,10 @@
   "check_alive": true,
   "drop_dead": true,
   "output": "output/halyava_vpn.json",
-  "lte_name": "📶 {emoji} LTE {n} - {label}",
+  "lte_name": "📶 ⭐ LTE {n} - Стабильный",
   "auto_name": "⚡ ⭐ Автовыбор - Стабильный",
   "proxy_ping": {
-    "enabled": true,
+    "enabled": false,
     "xray": "./xray",
     "url": "https://www.gstatic.com/generate_204",
     "timeout": 8,
@@ -189,7 +190,32 @@
   "profile_title": "halyava_vpn",
   "profile_update_interval": 1,
   "ping_file": {
-    "enabled": true,
+    "enabled": false,
     "max_age_hours": 72
-  }
+  },
+  "single_auto": false,
+  "auto_max": 15,
+  "same_set": true,
+  "regular_names": [
+    "🇳🇱 ⭐ Нидерланды - Стабильный",
+    "🇩🇪 ⭐ Германия - Стабильный",
+    "🇬🇧 ⭐ Великобритания - Стабильный",
+    "🇺🇸 ⭐ США - Стабильный",
+    "🇵🇱 ⭐ Польша - Стабильный",
+    "🇫🇮 ⭐ Финляндия - Стабильный",
+    "🇫🇷 ⭐ Франция - Стабильный",
+    "🇸🇪 ⭐ Швеция - Стабильный",
+    "🇨🇭 ⭐ Швейцария - Стабильный",
+    "🇰🇿 ⭐ Казахстан - Стабильный",
+    "🇱🇻 ⭐ Латвия - Стабильный",
+    "🇱🇹 ⭐ Литва - Стабильный",
+    "🇪🇪 ⭐ Эстония - Стабильный",
+    "🇹🇷 ⭐ Турция - Стабильный",
+    "🇮🇹 ⭐ Италия - Стабильный",
+    "🇪🇸 ⭐ Испания - Стабильный",
+    "🇨🇿 ⭐ Чехия - Стабильный",
+    "🇦🇹 ⭐ Австрия - Стабильный",
+    "🇷🇺 ⭐ Россия - Стабильный"
+  ],
+  "use_ping": false
 }
