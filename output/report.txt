@@ -1,23 +1,23 @@
-OK     264  https://sub.vlessfo.ru/vlessforu/working_configs.txt
+OK     292  https://sub.vlessfo.ru/vlessforu/working_configs.txt
 OK       4  https://bit.ly/SubMain
 FAIL https://github.com/theakres/VPN/raw/main/all: HTTP Error 404: Not Found
 FAIL https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl: <urlopen error [Errno -3] Temporary failure in name resolution>
 FAIL https://bit.ly/SubscribeMirror#PieProject: HTTP Error 404: Not Found
 OK      56  https://sub-steklo-pluse.apruxdomain.shop/configs/okeania_auto.txt
-OK     126  https://tgmansion.site/sub/4a37e8e90b4f8331/all
-OK       3  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
-OK      26  https://tgmansion.site/sub/4a37e8e90b4f8331
+OK      87  https://tgmansion.site/sub/4a37e8e90b4f8331/all
+OK       5  https://tgmansion.site/sub/4a37e8e90b4f8331/wl
+OK       7  https://tgmansion.site/sub/4a37e8e90b4f8331
 FAIL https://pozor.bond/sub/aeryxvpn: HTTP Error 404: Not Found
 OK      26  https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56
-OK      21  https://gidroksi.fun/free
+OK      24  https://gidroksi.fun/free
 OK       0  https://sub.safecdn.eu.cc/sub
 FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: HTTP Error 404: Not Found
-OK      10  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
-OK    1739  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-обновлено: 2026-12-26 23:18 UTC
-уникальных серверов скачано: 2089
+OK      11  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
+OK    1971  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
+обновлено: 2026-12-27 02:47 UTC
+уникальных серверов скачано: 2262
 серверов в автовыборе: 10
 записей в подписке: 11
-обычные: проверка через прокси: живых 0, мёртвых 860, не успели проверить 0
-LTE (найдено в источниках: 109): проверка через прокси: живых 0, мёртвых 109, не успели проверить 0
+обычные: проверка через прокси: живых 0, мёртвых 939, не успели проверить 0
+LTE (найдено в источниках: 114): проверка через прокси: живых 0, мёртвых 114, не успели проверить 0
 не хватило: обычных: нашлось 0 из 19
