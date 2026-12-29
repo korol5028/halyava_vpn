@@ -177,7 +177,7 @@
     "max_age_hours": 72
   },
   "single_auto": false,
-  "auto_max": 15,
+  "auto_max": 30,
   "same_set": true,
   "regular_names": [
     "🇳🇱 Нидерланды",
