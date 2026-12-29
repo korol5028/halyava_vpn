@@ -514,7 +514,7 @@ def main() -> None:
         n_max = CFG.get("auto_max", 15)
         auto_pool = [(n, o) for n, o, _, _ in chosen[:n_max]]          # общий автовыбор: всё подряд
         reg_pool = [(n, o) for n, o, _, _ in regular[:n_max]]         # обычные записи: только обычные серверы
-        lte_pool = [(n, o) for n, o, _, _ in lte[:n_max]]             # LTE/обход записи: только LTE/обход
+        lte_pool = [(n, o) for n, o, _, _ in (lte + regular)[:n_max]]  # LTE/обход записи: LTE + обычные
         if not lte_pool:  # LTE/обход в источниках не нашлись — не оставляем пустые записи
             lte_pool = reg_pool
             shortage.append("LTE/обход в источниках не найдено, LTE-записи взяты из обычных")
