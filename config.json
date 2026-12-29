@@ -117,12 +117,12 @@
     "domain:xn--b1aew.xn--p1ai"
   ],
   "check_alive": true,
-  "drop_dead": true,
+  "drop_dead": false,
   "output": "output/halyava_vpn.json",
   "lte_name": "📶 LTE {n}",
   "auto_name": "⚡ Автовыбор",
   "proxy_ping": {
-    "enabled": true,
+    "enabled": false,
     "xray": "./xray",
     "url": "https://www.gstatic.com/generate_204",
     "timeout": 8,
@@ -200,7 +200,7 @@
     "🇦🇹 Австрия",
     "🇷🇺 Россия"
   ],
-  "use_ping": true,
+  "use_ping": false,
   "sources_regular": [
     "https://tgmansion.site/sub/4a37e8e90b4f8331",
     "https://tgmansion.site/sub/4a37e8e90b4f8331/pro2",
