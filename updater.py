@@ -506,10 +506,17 @@ def main() -> None:
         configs.append(_auto_config(CFG["lte_name"].format(n=i, emoji=emoji, label=label), [(n, o)]))
     if CFG.get("same_set"):
         # 30 записей с разными названиями, но внутри все один и тот же набор самых быстрых серверов
-        base_ = chosen[: CFG.get("auto_max", 15)]
-        titles = [CFG["auto_name"]] + CFG["regular_names"] + [
-            CFG["lte_name"].format(n=i) for i in range(1, CFG["lte_count"] + 1)]
-        configs = [_auto_config(t, [(n, o) for n, o, _, _ in base_]) for t in titles]
+        n_max = CFG.get("auto_max", 15)
+        auto_pool = [(n, o) for n, o, _, _ in chosen[:n_max]]          # общий автовыбор: всё подряд
+        reg_pool = [(n, o) for n, o, _, _ in regular[:n_max]]         # обычные записи: только обычные серверы
+        lte_pool = [(n, o) for n, o, _, _ in lte[:n_max]]             # LTE/обход записи: только LTE/обход
+        if not lte_pool:  # LTE/обход в источниках не нашлись — не оставляем пустые записи
+            lte_pool = reg_pool
+            shortage.append("LTE/обход в источниках не найдено, LTE-записи взяты из обычных")
+        configs = [_auto_config(CFG["auto_name"], auto_pool)]
+        configs += [_auto_config(t, reg_pool) for t in CFG["regular_names"]]
+        configs += [_auto_config(CFG["lte_name"].format(n=i), lte_pool)
+                    for i in range(1, CFG["lte_count"] + 1)]
     base = chosen
 
     OUT.mkdir(exist_ok=True)
