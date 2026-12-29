@@ -13,11 +13,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Xray
-        run: |
-          curl -sL https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip -o xray.zip
-          unzip -qo xray.zip xray
-          chmod +x xray
       - run: mkdir -p output && python updater.py
       - run: |
           git config user.name "sub-bot"
