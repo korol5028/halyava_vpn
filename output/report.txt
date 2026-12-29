@@ -1,5 +1,5 @@
 OK      25  https://zero-sub-vpn-f7zn.vercel.app/api/sub?key=bunker2026
-OK     161  https://sub.vlessfo.ru/vlessforu/working_configs.txt
+OK     292  https://sub.vlessfo.ru/vlessforu/working_configs.txt
 OK       4  https://bit.ly/SubMain
 FAIL https://github.com/theakres/VPN/raw/main/all: HTTP Error 404: Not Found
 OK       0  https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
@@ -11,10 +11,10 @@ OK       0  https://sub.safecdn.eu.cc/sub
 FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: HTTP Error 404: Not Found
 OK      29  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
 OK       1  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-OK       5  https://pozor.bond/sub/crya13fnly
-обновлено: 2026-12-29 18:48 UTC
-уникальных серверов скачано: 263
+OK       4  https://pozor.bond/sub/crya13fnly
+обновлено: 2026-12-29 23:49 UTC
+уникальных серверов скачано: 390
 серверов в автовыборе: 29
 записей в подписке: 30
 обычные: пинг не используется
-LTE (найдено в источниках: 67): пинг не используется
+LTE (найдено в источниках: 97): пинг не используется
