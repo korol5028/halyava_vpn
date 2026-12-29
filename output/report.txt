@@ -12,7 +12,7 @@ FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: 
 OK      29  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
 OK       1  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
 OK       5  https://pozor.bond/sub/crya13fnly
-обновлено: 2026-12-29 18:29 UTC
+обновлено: 2026-12-29 18:41 UTC
 уникальных серверов скачано: 263
 серверов в автовыборе: 29
 записей в подписке: 30
