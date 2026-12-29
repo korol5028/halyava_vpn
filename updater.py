@@ -372,7 +372,9 @@ def collect():
     """Скачивает источники. Возвращает (pairs, seen, report, keys): pairs = (имя, outbound, источник, LTE),
     keys = {id(outbound): короткий ключ сервера} — по нему ping.json сопоставляется с серверами."""
     pairs, seen, report, keys = [], set(), [], {}
-    for si, url in enumerate(CFG["sources"]):
+    all_src = CFG.get("sources_regular", []) + CFG.get("sources_lte", [])
+    n_reg = len(CFG.get("sources_regular", []))
+    for si, url in enumerate(all_src):
         if not url:
             continue
         try:
@@ -397,7 +399,8 @@ def collect():
             if ob and ob.get("protocol") not in CFG.get("exclude_protocols", []):
                 nm = get_name(link)
                 keys[id(ob)] = hashlib.sha1(k.encode("utf-8", "ignore")).hexdigest()[:16]
-                pairs.append((nm, ob, si, is_lte(nm) or ru_sni(ob)))
+                from_lte = si >= n_reg  # источник обхода/LTE — все его серверы идут в LTE-записи
+                pairs.append((nm, ob, si, from_lte))
     return pairs, seen, report, keys
 
 
@@ -456,8 +459,9 @@ def main() -> None:
         args = (xray, pp.get("url", "https://www.gstatic.com/generate_204"), pp.get("timeout", 8),
                 pp.get("batch", 40), pp.get("workers", 20), pp.get("budget_sec", 900))
         drop = CFG.get("drop_dead", True)
-        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, drop)
-        lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, drop)
+        rk = dict(rounds=pp.get("rounds", 5), min_ok=pp.get("min_ok", 3))
+        rest_pairs, st_rest = rank_by_ping(rest_pairs, *args, drop, **rk)
+        lte_pairs, st_lte = rank_by_ping(lte_pairs, *args, drop, **rk)
     elif not CFG.get("use_ping", False):  # пинг не используем: порядок как в источниках
         st_rest = st_lte = "пинг не используется"
     else:  # запасной вариант: только TCP-проверка порта
