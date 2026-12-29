@@ -201,14 +201,20 @@
     "🇷🇺 Россия"
   ],
   "use_ping": false,
-  "sources_regular": [
-    "https://tgmansion.site/sub/4a37e8e90b4f8331",
-    "https://tgmansion.site/sub/4a37e8e90b4f8331/pro2",
+  "sources": [
+    "https://zero-sub-vpn-f7zn.vercel.app/api/sub?key=bunker2026",
     "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
-    "https://sub.safecdn.eu.cc/sub"
-  ],
-  "sources_lte": [
-    "https://tgmansion.site/sub/4a37e8e90b4f8331/wl",
-    "https://pozor.bond/sub/8ka8lwpfuf8r"
+    "https://bit.ly/SubMain",
+    "https://github.com/theakres/VPN/raw/main/all",
+    "https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl",
+    "https://bit.ly/SubscribeMirror#PieProject",
+    "https://sub-steklo-pluse.apruxdomain.shop/configs/okeania_auto.txt",
+    "https://pozor.bond/sub/aeryxvpn",
+    "https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56",
+    "https://sub.safecdn.eu.cc/sub",
+    "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
+    "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn",
+    "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum",
+    "https://pozor.bond/sub/crya13fnly"
   ]
 }

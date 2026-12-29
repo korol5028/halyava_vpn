@@ -372,8 +372,9 @@ def collect():
     """Скачивает источники. Возвращает (pairs, seen, report, keys): pairs = (имя, outbound, источник, LTE),
     keys = {id(outbound): короткий ключ сервера} — по нему ping.json сопоставляется с серверами."""
     pairs, seen, report, keys = [], set(), [], {}
-    all_src = CFG.get("sources_regular", []) + CFG.get("sources_lte", [])
-    n_reg = len(CFG.get("sources_regular", []))
+    grouped = "sources_regular" in CFG
+    all_src = CFG["sources_regular"] + CFG.get("sources_lte", []) if grouped else CFG["sources"]
+    n_reg = len(CFG["sources_regular"]) if grouped else len(all_src)
     for si, url in enumerate(all_src):
         if not url:
             continue
@@ -399,7 +400,7 @@ def collect():
             if ob and ob.get("protocol") not in CFG.get("exclude_protocols", []):
                 nm = get_name(link)
                 keys[id(ob)] = hashlib.sha1(k.encode("utf-8", "ignore")).hexdigest()[:16]
-                from_lte = si >= n_reg  # источник обхода/LTE — все его серверы идут в LTE-записи
+                from_lte = (si >= n_reg) if grouped else (is_lte(get_name(link)) or ru_sni(ob))
                 pairs.append((nm, ob, si, from_lte))
     return pairs, seen, report, keys
 
