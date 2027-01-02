@@ -1,20 +1,20 @@
 OK      25  https://zero-sub-vpn-f7zn.vercel.app/api/sub?key=bunker2026
-OK     195  https://sub.vlessfo.ru/vlessforu/working_configs.txt
+OK     180  https://sub.vlessfo.ru/vlessforu/working_configs.txt
 OK       4  https://bit.ly/SubMain
 FAIL https://github.com/theakres/VPN/raw/main/all: HTTP Error 404: Not Found
 OK       0  https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
 FAIL https://bit.ly/SubscribeMirror#PieProject: HTTP Error 404: Not Found
 OK      56  https://sub-steklo-pluse.apruxdomain.shop/configs/okeania_auto.txt
 FAIL https://pozor.bond/sub/aeryxvpn: HTTP Error 404: Not Found
-OK       0  https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56
+OK      82  https://notfreesubnewcode.newcodevless.workers.dev/3c0d5cf434d9be6230e74c0ac9c014b0c17c4990b27ef7141b6a290ce0fb7c56
 OK       0  https://sub.safecdn.eu.cc/sub
 FAIL https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven: HTTP Error 404: Not Found
 OK       1  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
 OK      64  https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-OK       5  https://pozor.bond/sub/crya13fnly
-обновлено: 2027-01-02 03:05 UTC
-уникальных серверов скачано: 288
+OK       7  https://pozor.bond/sub/crya13fnly
+обновлено: 2027-01-02 10:40 UTC
+уникальных серверов скачано: 313
 серверов в автовыборе: 29
 записей в подписке: 30
 обычные: пинг не используется
-LTE (найдено в источниках: 63): пинг не используется
+LTE (найдено в источниках: 61): пинг не используется
